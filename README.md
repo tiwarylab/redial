@@ -1,6 +1,8 @@
-# Embedding Perturbation
+# REDIAL
 
-`ep` contains a small Python package, `embedding_perturbation`, for extracting RNA language-model embeddings and using embedding perturbations to estimate RNA contact maps.
+REDIAL stands for RNA Embedding perturbation Diagnostics for Language models.
+
+`redial` contains a small Python package, `redial`, for extracting RNA language-model embeddings and using embedding perturbations to estimate RNA contact maps.
 
 The package currently wraps two RNA models:
 
@@ -12,9 +14,9 @@ It also provides a shared model interface and a mutation-based contact predictor
 ## Folder Layout
 
 ```text
-ep/
+redial/
 |-- README.md
-`-- embedding_perturbation/
+`-- redial/
     |-- __init__.py
     |-- ContactPredictor.py
     |-- RNALanguageModel.py
@@ -122,19 +124,19 @@ transformers[torch]
 `StructRFMEmbeddings` requires a valid StructRFM checkpoint. Use the default path or pass another path:
 
 ```python
-from embedding_perturbation.StructRFMEmbeddings import StructRFMEmbeddings
+from redial.StructRFMEmbeddings import StructRFMEmbeddings
 
 model = StructRFMEmbeddings(pretrained_path="/path/to/structRFM_checkpoint")
 ```
 
 ## Usage
 
-Run examples from the `ep` directory, or make sure the parent directory of `embedding_perturbation` is on `PYTHONPATH`.
+Run examples from the `redial` directory, or make sure the parent directory of `redial` is on `PYTHONPATH`.
 
 ### Extract RNA-FM Embeddings
 
 ```python
-from embedding_perturbation.RNAFMEmbeddings import RNAFMEmbeddings
+from redial.RNAFMEmbeddings import RNAFMEmbeddings
 
 model = RNAFMEmbeddings()
 sequence = "ACGUACGU"
@@ -148,7 +150,7 @@ print(last_layer.shape)  # (8, 640)
 ### Extract StructRFM Embeddings
 
 ```python
-from embedding_perturbation.StructRFMEmbeddings import StructRFMEmbeddings
+from redial.StructRFMEmbeddings import StructRFMEmbeddings
 
 model = StructRFMEmbeddings(pretrained_path="/home/dteng/rna_db/structRFM_checkpoint")
 sequence = "ACGUACGU"
@@ -162,7 +164,7 @@ print(last_layer.shape)  # (8, 768)
 ### Decode Embeddings and Compute Perplexity
 
 ```python
-from embedding_perturbation.RNAFMEmbeddings import RNAFMEmbeddings
+from redial.RNAFMEmbeddings import RNAFMEmbeddings
 
 model = RNAFMEmbeddings()
 sequence = "ACGUACGU"
@@ -177,7 +179,7 @@ print(perplexity)
 ### Short-Circuit Transformer Layers
 
 ```python
-from embedding_perturbation.RNAFMEmbeddings import RNAFMEmbeddings
+from redial.RNAFMEmbeddings import RNAFMEmbeddings
 
 model = RNAFMEmbeddings()
 model.short_circuit(layers=[0, 1])
@@ -190,8 +192,8 @@ Layer indices passed to `short_circuit` are zero-based and must be less than `mo
 ### Predict a Contact Map
 
 ```python
-from embedding_perturbation.ContactPredictor import ContactPredictor
-from embedding_perturbation.RNAFMEmbeddings import RNAFMEmbeddings
+from redial.ContactPredictor import ContactPredictor
+from redial.RNAFMEmbeddings import RNAFMEmbeddings
 
 model = RNAFMEmbeddings()
 predictor = ContactPredictor(model=model)
@@ -205,8 +207,8 @@ print(contact.min(), contact.max())  # normalized to [0, 1]
 ### Batch Prediction
 
 ```python
-from embedding_perturbation.ContactPredictor import batch_predict
-from embedding_perturbation.RNAFMEmbeddings import RNAFMEmbeddings
+from redial.ContactPredictor import batch_predict
+from redial.RNAFMEmbeddings import RNAFMEmbeddings
 
 model = RNAFMEmbeddings()
 results = batch_predict(["ACGUACGU", "GGCAUU"], model=model)

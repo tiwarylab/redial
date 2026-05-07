@@ -67,29 +67,3 @@ def batch_predict(sequences, model):
         print(f"Processing sequence {i+1}/{len(sequences)}...")
         results[seq] = predictor.predict(seq)
     return results
-
-
-if __name__ == "__main__":
-
-    import json, tqdm, pathlib
-    with open("../2_comparison/database.json", "r") as f:
-        data = json.load(f)
-    
-    predictor_rfm = ContactPredictor(model=RNAFMEmbeddings())
-    predictor_sfm = ContactPredictor(model=StructRFMEmbeddings())
-
-    # iterator = tqdm.tqdm(data.keys(), total=len(data))
-    iterator = tqdm.tqdm(["2LPT", "6UGG", "8ITS"], total=3)  # for debugging
-    for k in iterator:
-        seq = data[k]["sequence"]
-        if len(seq) > 512:
-            continue
-        
-        rnafm_dest = pathlib.Path("rnafm") / f"{k}.npy"
-        structrfm_dest = pathlib.Path("structrfm") / f"{k}.npy"
-        # if rnafm_dest.exists() and structrfm_dest.exists():
-        #    continue
-
-        iterator.set_description(f"{k} [{len(seq)}]")
-        np.save(rnafm_dest, predictor_rfm.predict(seq))
-        np.save(structrfm_dest, predictor_sfm.predict(seq))
